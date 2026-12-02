@@ -239,8 +239,8 @@ What the table shows:
 
 ## Test set
 
-- **Now:** 60 dev cases, frozen since 2026-11-11: 34 answerable and 26 not, in `faeghe.jsonl` (21), `koshish.jsonl` (5), and `omar.jsonl` (34). No test split.
-- **How it got there:** in week 1 the set had 26 cases (14 answerable, 12 not). I added om-001 to om-034 in fork PRs #13 and #14. ff-015 was relabeled from unanswerable to answerable on 2026-11-12 ([results](#results-tables)).
+- **Now:** 60 dev cases, frozen since 2026-11-11: 34 answerable and 26 not, in `faeghe.jsonl` (21), `koshish.jsonl` (5), and `omar.jsonl` (34). No test split. No case was added, removed, or reworded after that date; two labels were corrected.
+- **How it got there:** in week 1 the set had 26 cases (14 answerable, 12 not). I added om-001 to om-034 in fork PRs #13 and #14. ff-015 was relabeled from unanswerable to answerable on 2026-11-12 ([results](#results-tables)). On 2026-12-02 ff-009's first fact got a second spelling, `Faculty & Staff|faculty and staff`, so that its own reference answer passes (issue 13 in this repository). No recorded score changed.
 - **Second label:** the midterm report promised a blind second label on about 20% of cases. That needs one teammate.
 
 ## Where the work happens

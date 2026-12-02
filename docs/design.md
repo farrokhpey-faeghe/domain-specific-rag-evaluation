@@ -72,7 +72,7 @@ Two layers, which can be compared as an experiment:
 ## Test set
 
 - Files: `data/testset/<author>.jsonl` (format and rules in [data/testset/README.md](../data/testset/README.md)).
-- Size: 60 dev cases, frozen since 2026-11-11: 34 answerable and 26 unanswerable. The October plan was ~150 cases with at least 10 of every `case_type`. Types:
+- Size: 60 dev cases, frozen since 2026-11-11 (two labels corrected since: ff-015 on 2026-11-12, ff-009 on 2026-12-02): 34 answerable and 26 unanswerable. The October plan was ~150 cases with at least 10 of every `case_type`. Types:
   - Answerable: `single_doc`, `multi_doc`, `paraphrase`.
   - Unanswerable: `out_of_domain`, `missing_info` (in-domain but absent from the corpus; the hardest), `false_premise`, `personal`.
 - Split: every case is `dev`. The October plan had a stratified ~100 dev / ~50 test split. The harness topic dropped the test split, because its claim is about the gate, not the bot's final score.
