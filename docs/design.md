@@ -72,12 +72,12 @@ Two layers, which can be compared as an experiment:
 ## Test set
 
 - Files: `data/testset/<author>.jsonl` (format and rules in [data/testset/README.md](../data/testset/README.md)).
-- Size: 60 dev cases, frozen since 2026-11-11: 34 answerable and 26 unanswerable. The October plan was ~150 cases with at least 10 of every `case_type`. Types:
+- Size: 60 dev cases, frozen since 2026-11-11 (two labels corrected since: ff-015 on 2026-11-12, ff-009 on 2026-12-02): 34 answerable and 26 unanswerable. The October plan was ~150 cases with at least 10 of every `case_type`. Types:
   - Answerable: `single_doc`, `multi_doc`, `paraphrase`.
   - Unanswerable: `out_of_domain`, `missing_info` (in-domain but absent from the corpus; the hardest), `false_premise`, `personal`.
 - Split: every case is `dev`. The October plan had a stratified ~100 dev / ~50 test split. The harness topic dropped the test split, because its claim is about the gate, not the bot's final score.
 - Quality:
-  - `deskrag data validate` checks that gold docs exist and that every fact appears in a gold doc.
+  - Tests in CI check that gold docs exist, that every fact appears in a gold doc, and that every reference answer contains its facts.
   - A blind second label on 20% of the cases (about 12 of the 60), with agreement reported, still needs a teammate.
   - Small local models rarely know our university's specifics, so the test measures retrieval rather than memory. The closed-book planted run checks this: without retrieval, e2e_pass fell from 0.78 to 0.22 ([harness-pivot.md](harness-pivot.md#1-detection)).
 

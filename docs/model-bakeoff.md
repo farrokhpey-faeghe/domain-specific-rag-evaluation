@@ -98,6 +98,8 @@ These are suggestions; the case authors decide.
 | ff-009 | `Academic Transcripts` | "Academic Transcript" | `Academic Transcript` |
 | ff-010 | `not required to have a meal plan` | "do not have to get a meal plan" | `not required\|do not have to\|don't have to` |
 
+ff-009's first fact was changed on 2026-12-02 to `Faculty & Staff|faculty and staff`, so that its own reference answer passes (issue 13 in this repository). The shorter facts in the table were not applied, and the recorded answer still fails both facts.
+
 ## Caveats
 
 - 31 questions is a small sample: one case moves a rate by 5–10 points.

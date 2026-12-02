@@ -1,6 +1,6 @@
 {
-  "run_id": "20261112-173221-baseline-d045262d",
-  "created_at": "2026-11-12T17:32:21.411045Z",
+  "run_id": "20261202-080815-baseline-d045262d",
+  "created_at": "2026-12-02T08:08:16.338461Z",
   "config": {
     "name": "baseline",
     "system": "rag",
@@ -28,12 +28,12 @@
     "prompt_version": "v1"
   },
   "config_hash": "d045262d3b07af2dd08a233e536ee4064e0a88e83e10d2d23e0d97e73dae52ad",
-  "git_sha": "41e0ef2dabe913f539cad845296dd4dc0d669cbf",
+  "git_sha": "7f41ebb038d258fcae7147fb8b10e9e26e5f99e7",
   "git_dirty": false,
   "dataset": {
     "path": "data/testset",
     "split": "dev",
-    "sha256": "4892f42662c966365d77c2e0f17cdab0f80028c9a708becdf88fe45539b7e307",
+    "sha256": "f0e77a3abb84f8c9edd9c84608edff4bd0dec2c50bcd6b5efe7438b795a9008a",
     "n_cases": 60
   },
   "corpus": {
