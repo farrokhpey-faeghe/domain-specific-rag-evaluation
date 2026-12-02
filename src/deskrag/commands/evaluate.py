@@ -22,6 +22,10 @@ def run(
     split: Annotated[str, typer.Option(help="dev or test. Run test only once, at M3.")] = "dev",
     cases: Annotated[Path, typer.Option(help="Test-set file or directory.")] = TESTSET_DIR,
     limit: Annotated[int | None, typer.Option(help="Only the first N cases.")] = None,
+    case_ids: Annotated[
+        Path | None,
+        typer.Option("--case-ids", help="File listing the case IDs to run, one per line."),
+    ] = None,
     retrieval_only: Annotated[
         bool, typer.Option("--retrieval-only", help="Score retrieval only; no LLM calls.")
     ] = False,
@@ -32,8 +36,6 @@ def run(
     ] = False,
 ) -> None:
     """Run every case and write runs/<run_id>/ (meta, results, errors, summary)."""
-    if retrieval_only:
-        todo(OWNER, "eval run --retrieval-only (M2)")
     if split not in {"dev", "test"}:
         raise typer.BadParameter("Choose dev or test", param_hint="--split")
     if limit is not None and limit < 1:
@@ -49,6 +51,13 @@ def run(
 
     cfg = load_config(config)
     selected = load_cases(cases, split=split)
+    if case_ids is not None:
+        from deskrag.evaluation.subset import read_case_ids, select_cases
+
+        try:
+            selected = select_cases(selected, read_case_ids(case_ids))
+        except (ValueError, OSError) as exc:
+            raise typer.BadParameter(str(exc), param_hint="--case-ids") from exc
     if limit is not None:
         selected = selected[:limit]
     if not selected:
@@ -61,7 +70,17 @@ def run(
     else:
         run_id = make_run_id(cfg.name, config_hash(cfg))
     destination = run_dir if run_dir is not None else Path("runs") / run_id
-    system = build_system(cfg, cases=selected)
+    if retrieval_only:
+        if cfg.system != "rag":
+            raise typer.BadParameter(
+                "Needs a config with system: rag", param_hint="--retrieval-only"
+            )
+        from deskrag.evaluation.retrieval_only import RetrievalOnlySystem
+        from deskrag.rag.retrieval import build_retriever
+
+        system = RetrievalOnlySystem(build_retriever(cfg), cfg.retrieval.k)
+    else:
+        system = build_system(cfg, cases=selected)
     summary = run_cases(
         run_id,
         selected,
@@ -69,11 +88,13 @@ def run(
         destination,
         reps=reps,
         config=cfg,
-        dataset_path=str(cases),
+        dataset_path=str(cases) if case_ids is None else f"{cases} (case IDs: {case_ids})",
         resume=resume,
+        retrieval_only=retrieval_only,
     )
     typer.echo(f"Run saved: {destination}")
-    typer.echo(f"e2e_pass: {summary.metrics['e2e_pass']}")
+    headline = "hit@5" if retrieval_only else "e2e_pass"
+    typer.echo(f"{headline}: {summary.metrics[headline]}")
     if summary.counts.errors:
         typer.echo(f"{summary.counts.errors} unresolved error(s); resume to retry.", err=True)
         raise typer.Exit(1)

@@ -1,0 +1,54 @@
+{
+  "run_id": "20261112-173221-baseline-d045262d",
+  "created_at": "2026-11-12T17:32:21.411045Z",
+  "config": {
+    "name": "baseline",
+    "system": "rag",
+    "corpus_dir": "data/corpus/docs",
+    "chunking": {
+      "size_words": 300,
+      "overlap_words": 50
+    },
+    "retrieval": {
+      "method": "bm25",
+      "k": 5,
+      "embed_model": "nomic-embed-text"
+    },
+    "abstention": {
+      "min_score": null
+    },
+    "llm": {
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "temperature": 0.0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "max_tokens": 512,
+      "think": false
+    },
+    "prompt_version": "v1"
+  },
+  "config_hash": "d045262d3b07af2dd08a233e536ee4064e0a88e83e10d2d23e0d97e73dae52ad",
+  "git_sha": "41e0ef2dabe913f539cad845296dd4dc0d669cbf",
+  "git_dirty": false,
+  "dataset": {
+    "path": "data/testset",
+    "split": "dev",
+    "sha256": "4892f42662c966365d77c2e0f17cdab0f80028c9a708becdf88fe45539b7e307",
+    "n_cases": 60
+  },
+  "corpus": {
+    "path": "data/corpus/docs",
+    "sha256": "252b2ed3f59993e553db8f1d66d549c30456d8763b8ee22c18eb57458b99052d",
+    "n_docs": 177
+  },
+  "env": {
+    "machine": "reference",
+    "platform": "macOS-27.0.1-arm64-arm-64bit",
+    "python": "3.12.13",
+    "ollama_version": "0.40.3",
+    "model_digests": {
+      "qwen3:4b-instruct-2507-q4_K_M": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0"
+    }
+  },
+  "reps": 1
+}
