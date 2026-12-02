@@ -1,8 +1,8 @@
 # Evaluation report
 
-Run: `20261112-173832-ci-retrieval-d045262d`
+Run: `20261202-081438-ci-retrieval-d045262d`
 Split: dev; cases: 60; reps: 1
-Dataset SHA256: `4892f42662c966365d77c2e0f17cdab0f80028c9a708becdf88fe45539b7e307`
+Dataset SHA256: `f0e77a3abb84f8c9edd9c84608edff4bd0dec2c50bcd6b5efe7438b795a9008a`
 Config SHA256: `d045262d3b07af2dd08a233e536ee4064e0a88e83e10d2d23e0d97e73dae52ad`
 Machine: reference
 

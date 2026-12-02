@@ -1,8 +1,8 @@
 # Evaluation report
 
-Run: `20261112-173221-baseline-d045262d`
+Run: `20261202-080815-baseline-d045262d`
 Split: dev; cases: 60; reps: 1
-Dataset SHA256: `4892f42662c966365d77c2e0f17cdab0f80028c9a708becdf88fe45539b7e307`
+Dataset SHA256: `f0e77a3abb84f8c9edd9c84608edff4bd0dec2c50bcd6b5efe7438b795a9008a`
 Config SHA256: `d045262d3b07af2dd08a233e536ee4064e0a88e83e10d2d23e0d97e73dae52ad`
 Machine: reference
 
@@ -35,8 +35,8 @@ Machine: reference
 | hit@1 | 0.647059 |
 | hit@3 | 0.852941 |
 | hit@5 | 0.911765 |
-| latency_p50_s | 6.06736 |
-| latency_p95_s | 8.78991 |
+| latency_p50_s | 6.32451 |
+| latency_p95_s | 8.85255 |
 | missed_abstain_rate | 0.0384615 |
 | mrr | 0.75 |
 | prompt_tokens_mean | 1692.57 |
@@ -61,8 +61,8 @@ Machine: reference
 | hit@1 | n/a |
 | hit@3 | n/a |
 | hit@5 | n/a |
-| latency_p50_s | 5.47511 |
-| latency_p95_s | 6.39723 |
+| latency_p50_s | 5.33815 |
+| latency_p95_s | 6.91153 |
 | missed_abstain_rate | 0 |
 | mrr | n/a |
 | prompt_tokens_mean | 1674.86 |
@@ -87,8 +87,8 @@ Machine: reference
 | hit@1 | n/a |
 | hit@3 | n/a |
 | hit@5 | n/a |
-| latency_p50_s | 5.81434 |
-| latency_p95_s | 7.23763 |
+| latency_p50_s | 6.46275 |
+| latency_p95_s | 7.77862 |
 | missed_abstain_rate | 0.125 |
 | mrr | n/a |
 | prompt_tokens_mean | 1708.88 |
@@ -113,8 +113,8 @@ Machine: reference
 | hit@1 | 0.666667 |
 | hit@3 | 0.888889 |
 | hit@5 | 0.888889 |
-| latency_p50_s | 6.81876 |
-| latency_p95_s | 10.0659 |
+| latency_p50_s | 7.00986 |
+| latency_p95_s | 10.6423 |
 | missed_abstain_rate | n/a |
 | mrr | 0.759259 |
 | prompt_tokens_mean | 1791 |
@@ -139,8 +139,8 @@ Machine: reference
 | hit@1 | n/a |
 | hit@3 | n/a |
 | hit@5 | n/a |
-| latency_p50_s | 5.29185 |
-| latency_p95_s | 5.92727 |
+| latency_p50_s | 5.3727 |
+| latency_p95_s | 6.23625 |
 | missed_abstain_rate | 0 |
 | mrr | n/a |
 | prompt_tokens_mean | 1649 |
@@ -165,8 +165,8 @@ Machine: reference
 | hit@1 | 0.444444 |
 | hit@3 | 0.777778 |
 | hit@5 | 0.888889 |
-| latency_p50_s | 6.09344 |
-| latency_p95_s | 7.50706 |
+| latency_p50_s | 7.05969 |
+| latency_p95_s | 7.73188 |
 | missed_abstain_rate | n/a |
 | mrr | 0.601852 |
 | prompt_tokens_mean | 1526 |
@@ -191,8 +191,8 @@ Machine: reference
 | hit@1 | n/a |
 | hit@3 | n/a |
 | hit@5 | n/a |
-| latency_p50_s | 5.07418 |
-| latency_p95_s | 6.50461 |
+| latency_p50_s | 5.27334 |
+| latency_p95_s | 6.82455 |
 | missed_abstain_rate | 0 |
 | mrr | n/a |
 | prompt_tokens_mean | 1649.67 |
@@ -217,8 +217,8 @@ Machine: reference
 | hit@1 | 0.75 |
 | hit@3 | 0.875 |
 | hit@5 | 0.9375 |
-| latency_p50_s | 6.66923 |
-| latency_p95_s | 8.23158 |
+| latency_p50_s | 6.62634 |
+| latency_p95_s | 8.26403 |
 | missed_abstain_rate | n/a |
 | mrr | 0.828125 |
 | prompt_tokens_mean | 1760.19 |
